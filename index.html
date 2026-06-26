@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Responsive viewport: scales correctly on phones/tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Save Our Wildlife</title>
+  <style>
+    :root {
+      --primary: #7b3f00;     /* deep savanna brown - good contrast on cream */
+      --accent: #c75b12;      /* warm amber/terracotta */
+      --text: #2b1d12;
+      --bg: #fbf3e7;          /* warm sandy cream */
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 5vw, 2.5rem); /* responsive font size */
+    }
+
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    /* Responsive video: scales fluidly, never overflows container */
+    video {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      background: #000;
+    }
+
+    .description {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .controls {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.75rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background: var(--primary);
+    }
+
+    /* Visible focus outline for keyboard navigation - accessibility */
+    button:focus-visible {
+      outline: 3px solid #fbc02d;
+      outline-offset: 2px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      left: -9999px;
+    }
+
+    /* Responsive adjustment for small screens */
+    @media (max-width: 480px) {
+      main { margin: 1rem auto; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Save Our Wildlife</h1>
+  </header>
+
+  <main>
+    <figure>
+      <video id="wildlifeVideo" controls preload="metadata"
+             aria-label="Promotional video about wildlife conservation efforts">
+        <source src="wildlife.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English captions">
+        Your browser does not support embedded video.
+        You can <a href="wildlife.mp4">download the video</a> instead.
+      </video>
+      <figcaption class="visually-hidden">A herd of elephants crossing the savanna at dusk, filmed during our latest field expedition</figcaption>
+    </figure>
+
+    <p class="description">
+      Every year, habitat loss and poaching push more species closer to
+      extinction. This short film highlights the work our organization is
+      doing to protect endangered wildlife and the ecosystems they depend on.
+      Watch, share, and join us in making a difference.
+    </p>
+
+    <div class="controls">
+      <button id="toggleBtn" type="button" aria-pressed="false">
+        Play Video
+      </button>
+    </div>
+  </main>
+
+  <script>
+    const video = document.getElementById('wildlifeVideo');
+    const btn = document.getElementById('toggleBtn');
+
+    function updateButtonLabel() {
+      const visible = video.style.display !== 'none';
+      if (!visible) {
+        btn.textContent = 'Play Video';
+        btn.setAttribute('aria-pressed', 'false');
+      } else if (video.paused) {
+        btn.textContent = 'Play Video';
+        btn.setAttribute('aria-pressed', 'false');
+      } else {
+        btn.textContent = 'Hide Video';
+        btn.setAttribute('aria-pressed', 'true');
+      }
+    }
+
+    btn.addEventListener('click', () => {
+      const isHidden = video.style.display === 'none';
+
+      if (isHidden) {
+        // Video is hidden -> show it and play
+        video.style.display = 'block';
+        video.play();
+      } else if (video.paused) {
+        // Visible but not playing -> play it
+        video.play();
+      } else {
+        // Currently playing -> hide it (and pause so it doesn't play unseen)
+        video.pause();
+        video.style.display = 'none';
+      }
+      updateButtonLabel();
+    });
+
+    // Keep label in sync if user uses the native video controls directly
+    video.addEventListener('play', updateButtonLabel);
+    video.addEventListener('pause', updateButtonLabel);
+  </script>
+
+</body>
+</html>
